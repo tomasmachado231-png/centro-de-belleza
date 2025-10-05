@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centro de Belleza</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff0f5;
+    }
+    .navbar {
+      background: #e83e8c;
+    }
+    .navbar-brand, .nav-link {
+      color: white !important;
+    }
+    h2 {
+      color: #e83e8c;
+      margin-top: 40px;
+    }
+    .list-group-item {
+      font-size: 1.1rem;
+    }
+    .btn-reservar {
+      background: #e83e8c;
+      border: none;
+    }
+    .btn-reservar:hover {
+      background: #c71c6e;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="#">✨ Centro de Belleza</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#depilacion">Depilación</a></li>
+          <li class="nav-item"><a class="nav-link" href="#unas">Uñas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#masajes">Masajes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#limpieza">Limpieza Facial</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+
+    <!-- DEPILACIÓN -->
+    <section id="depilacion">
+      <h2>Depilación</h2>
+      <div class="list-group">
+        <a href="reservar.html?servicio=rostro" class="list-group-item d-flex justify-content-between align-items-center">
+          Rostro Completo
+          <span class="btn btn-reservar btn-sm text-white">$2000 - Reservar</span>
+        </a>
+        <a href="reservar.html?servicio=bozo" class="list-group-item d-flex justify-content-between align-items-center">
+          Bozo
+          <span class="btn btn-reservar btn-sm text-white">$1500 - Reservar</span>
+        </a>
+        <a href="reservar.html?servicio=piernas" class="list-group-item d-flex justify-content-between align-items-center">
+          Piernas Completas
+          <span class="btn btn-reservar btn-sm text-white">$3500 - Reservar</span>
+        </a>
+        <a href="reservar.html?servicio=cuerpo-completo" class="list-group-item d-flex justify-content-between align-items-center">
+          Cuerpo Completo
+          <span class="btn btn-reservar btn-sm text-white">$6000 - Reservar</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- UÑAS -->
+    <section id="unas">
+      <h2>Uñas</h2>
+      <div class="list-group">
+        <a href="reservar.html?servicio=manicura" class="list-group-item d-flex justify-content-between align-items-center">
+          Manicura
+          <span class="btn btn-reservar btn-sm text-white">$2500 - Reservar</span>
+        </a>
+        <a href="reservar.html?servicio=pedicura" class="list-group-item d-flex justify-content-between align-items-center">
+          Pedicura
+          <span class="btn btn-reservar btn-sm text-white">$3000 - Reservar</span>
+        </a>
+        <a href="reservar.html?servicio=unas-gel" class="list-group-item d-flex justify-content-between align-items-center">
+          Uñas en Gel
+          <span class="btn btn-reservar btn-sm text-white">$4000 - Reservar</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- MASAJES -->
+    <section id="masajes">
+      <h2>Masajes</h2>
+      <div class="list-group">
+        <a href="reservar.html?servicio=masaje-relajante" class="list-group-item d-flex justify-content-between align-items-center">
+          Masaje Relajante
+          <span class="btn btn-reservar btn-sm text-white">$5000 - Reservar</span>
+        </a>
+        <a href="reservar.html?servicio=masaje-descontracturante" class="list-group-item d-flex justify-content-between align-items-center">
+          Masaje Descontracturante
+          <span class="btn btn-reservar btn-sm text-white">$6000 - Reservar</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- LIMPIEZA FACIAL -->
+    <section id="limpieza">
+      <h2>Limpieza Facial</h2>
+      <div class="list-group">
+        <a href="reservar.html?servicio=limpieza-basica" class="list-group-item d-flex justify-content-between align-items-center">
+          Limpieza Facial Básica
+          <span class="btn btn-reservar btn-sm text-white">$3500 - Reservar</span>
+        </a>
+        <a href="reservar.html?servicio=limpieza-profund" class="list-group-item d-flex justify-content-between align-items-center">
+          Limpieza Facial Profunda
+          <span class="btn btn-reservar btn-sm text-white">$5000 - Reservar</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="text-center py-4 bg-light mt-5">
+    <p class="mb-0">&copy; 2025 Centro de Belleza | Todos los derechos reservados</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
