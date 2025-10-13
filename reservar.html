@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserva tu turno</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: #fff0f6;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #ff4da6;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    .pro-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pro-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+    .pro-name {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #ff4da6;
+      margin-bottom: 1rem;
+    }
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-top: 1rem;
+    }
+    .day-name {
+      font-weight: bold;
+      text-align: center;
+      color: #ff4da6;
+    }
+    .day {
+      background: #ffe6f0;
+      padding: 0.8rem;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .day:hover {
+      background: #ffb3d9;
+    }
+    .day.selected {
+      background: #ff4da6;
+      color: white;
+      font-weight: bold;
+    }
+    .horarios {
+      margin-top: 1rem;
+      display: none;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hora {
+      background: #ff4da6;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .hora:hover {
+      background: #e60073;
+    }
+    .reserva-form {
+      margin-top: 1rem;
+      display: none;
+      background: #ffe6f0;
+      padding: 1rem;
+      border-radius: 10px;
+    }
+    .reserva-form input, 
+    .reserva-form textarea {
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    .reserva-form button {
+      background: #ff4da6;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+    }
+    .reserva-form button:hover {
+      background: #e60073;
+    }
+  </style>
+</head>
+<body>
+  <header>Reserva tu turno</header>
+  <div class="container">
+
+    <!-- Profesional 1 -->
+    <div class="pro-card">
+      <div class="pro-name">Mariana López</div>
+      <div class="calendar" id="calendar1"></div>
+      <div class="horarios" id="horarios1">
+        <div class="hora">10:00</div>
+        <div class="hora">11:00</div>
+        <div class="hora">15:00</div>
+        <div class="hora">16:30</div>
+      </div>
+      <form class="reserva-form" id="form1">
+        <h4>Completa tu reserva</h4>
+        <input type="text" name="nombre" placeholder="Tu nombre" required>
+        <input type="email" name="email" placeholder="Tu correo" required>
+        <input type="tel" name="telefono" placeholder="Tu teléfono" required>
+        <textarea name="observaciones" placeholder="Observaciones"></textarea>
+        <input type="hidden" name="profesional" value="Mariana López">
+        <input type="hidden" name="fecha" class="fecha">
+        <input type="hidden" name="hora" class="horaSeleccionada">
+        <button type="submit">Confirmar Reserva</button>
+      </form>
+    </div>
+
+    <!-- Profesional 2 -->
+    <div class="pro-card">
+      <div class="pro-name">Lucía Fernández</div>
+      <div class="calendar" id="calendar2"></div>
+      <div class="horarios" id="horarios2">
+        <div class="hora">09:30</div>
+        <div class="hora">11:30</div>
+        <div class="hora">14:00</div>
+        <div class="hora">17:00</div>
+      </div>
+      <form class="reserva-form" id="form2">
+        <h4>Completa tu reserva</h4>
+        <input type="text" name="nombre" placeholder="Tu nombre" required>
+        <input type="email" name="email" placeholder="Tu correo" required>
+        <input type="tel" name="telefono" placeholder="Tu teléfono" required>
+        <textarea name="observaciones" placeholder="Observaciones"></textarea>
+        <input type="hidden" name="profesional" value="Lucía Fernández">
+        <input type="hidden" name="fecha" class="fecha">
+        <input type="hidden" name="hora" class="horaSeleccionada">
+        <button type="submit">Confirmar Reserva</button>
+      </form>
+    </div>
+
+    <!-- Profesional 3 -->
+    <div class="pro-card">
+      <div class="pro-name">Sofía Martínez</div>
+      <div class="calendar" id="calendar3"></div>
+      <div class="horarios" id="horarios3">
+        <div class="hora">10:15</div>
+        <div class="hora">12:45</div>
+        <div class="hora">16:00</div>
+        <div class="hora">18:30</div>
+      </div>
+      <form class="reserva-form" id="form3">
+        <h4>Completa tu reserva</h4>
+        <input type="text" name="nombre" placeholder="Tu nombre" required>
+        <input type="email" name="email" placeholder="Tu correo" required>
+        <input type="tel" name="telefono" placeholder="Tu teléfono" required>
+        <textarea name="observaciones" placeholder="Observaciones"></textarea>
+        <input type="hidden" name="profesional" value="Sofía Martínez">
+        <input type="hidden" name="fecha" class="fecha">
+        <input type="hidden" name="hora" class="horaSeleccionada">
+        <button type="submit">Confirmar Reserva</button>
+      </form>
+    </div>
+
+    <!-- Profesional 4 -->
+    <div class="pro-card">
+      <div class="pro-name">Carolina Díaz</div>
+      <div class="calendar" id="calendar4"></div>
+      <div class="horarios" id="horarios4">
+        <div class="hora">08:45</div>
+        <div class="hora">11:00</div>
+        <div class="hora">13:30</div>
+        <div class="hora">17:45</div>
+      </div>
+      <form class="reserva-form" id="form4">
+        <h4>Completa tu reserva</h4>
+        <input type="text" name="nombre" placeholder="Tu nombre" required>
+        <input type="email" name="email" placeholder="Tu correo" required>
+        <input type="tel" name="telefono" placeholder="Tu teléfono" required>
+        <textarea name="observaciones" placeholder="Observaciones"></textarea>
+        <input type="hidden" name="profesional" value="Carolina Díaz">
+        <input type="hidden" name="fecha" class="fecha">
+        <input type="hidden" name="hora" class="horaSeleccionada">
+        <button type="submit">Confirmar Reserva</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init("wK3NNbDvjy991_XFW"); // <-- tu Public Key de EmailJS
+    })();
+
+    const SERVICE_ID = "service_60634kn";
+    const TEMPLATE_ADMIN = "template_14nnihw";
+    const TEMPLATE_CLIENT = "template_9o2ekbg";
+
+    function generarCalendario(calendarId, horariosId, formId) {
+      const calendar = document.getElementById(calendarId);
+      const horarios = document.getElementById(horariosId);
+      const form = document.getElementById(formId);
+      const fechaInput = form.querySelector(".fecha");
+      const horaInput = form.querySelector(".horaSeleccionada");
+
+      const date = new Date();
+      const year = date.getFullYear();
+      const month = date.getMonth();
+
+      const daysOfWeek = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+      daysOfWeek.forEach(d => {
+        const div = document.createElement("div");
+        div.classList.add("day-name");
+        div.textContent = d;
+        calendar.appendChild(div);
+      });
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement("div");
+        calendar.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const div = document.createElement("div");
+        div.classList.add("day");
+        div.textContent = d;
+        div.addEventListener("click", () => {
+          calendar.querySelectorAll(".day").forEach(day => day.classList.remove("selected"));
+          div.classList.add("selected");
+          horarios.style.display = "flex";
+          fechaInput.value = `${d}/${month+1}/${year}`;
+        });
+        calendar.appendChild(div);
+      }
+
+      horarios.querySelectorAll(".hora").forEach(horaDiv => {
+        horaDiv.addEventListener("click", () => {
+          horaInput.value = horaDiv.textContent;
+          form.style.display = "block";
+        });
+      });
+
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        enviarReservaYConfirmacion(this, horarios);
+      });
+    }
+
+    async function enviarReservaYConfirmacion(formElement, horarios) {
+      const submitBtn = formElement.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando...";
+
+      try {
+        // 1) Mail al admin
+        await emailjs.sendForm(SERVICE_ID, TEMPLATE_ADMIN, formElement);
+
+        // 2) Mail al cliente
+        const f = new FormData(formElement);
+        const paramsClient = {
+          nombre: f.get('nombre'),
+          email: f.get('email'),
+          telefono: f.get('telefono'),
+          profesional: f.get('profesional'),
+          fecha: f.get('fecha'),
+          hora: f.get('hora'),
+          observaciones: f.get('observaciones'),
+          to_email: f.get('email')
+        };
+        await emailjs.send(SERVICE_ID, TEMPLATE_CLIENT, paramsClient);
+
+        alert("✅ Reserva confirmada. Revisá tu correo.");
+        formElement.reset();
+        formElement.style.display = "none";
+        horarios.style.display = "none";
+      } catch (err) {
+        console.error(err);
+        alert("❌ Error al enviar la reserva.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Confirmar Reserva";
+      }
+    }
+
+    generarCalendario("calendar1", "horarios1", "form1");
+    generarCalendario("calendar2", "horarios2", "form2");
+    generarCalendario("calendar3", "horarios3", "form3");
+    generarCalendario("calendar4", "horarios4", "form4");
+  </script>
+</body>
+</html>
